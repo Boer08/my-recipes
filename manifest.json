@@ -1,0 +1,9 @@
+{
+  "name": "My Dinner Recipes",
+  "short_name": "Recipes",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e8",
+  "theme_color": "#f6f1e8",
+  "description": "Guided recipes with scalable servings and cooking timers."
+}

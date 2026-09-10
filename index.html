@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>My Dinner Recipes</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">MY RECIPES</p><h1 id="pageTitle">Dinner</h1></div>
+      <button id="homeBtn" class="ghost hidden">← Recipes</button>
+    </header>
+
+    <section id="homeView">
+      <p class="lead">Choose a dinner. Each recipe includes adjustable servings, an ingredient checklist and guided cooking mode.</p>
+      <div id="recipeGrid" class="recipe-grid"></div>
+    </section>
+
+    <section id="recipeView" class="hidden">
+      <article class="recipe-card">
+        <p class="eyebrow" id="recipeCategory">DINNER</p>
+        <h2 id="recipeName"></h2>
+        <p id="recipeMeta" class="muted"></p>
+
+        <div class="servings-panel">
+          <div class="servings-copy">
+            <strong>Servings: <span id="servingsValue">4</span></strong>
+            <span class="muted">Ingredients scale automatically</span>
+          </div>
+          <input id="servingsSlider" type="range" min="1" max="8" step="1" value="4">
+          <div class="serving-labels"><span>1</span><span>4</span><span>8</span></div>
+        </div>
+
+        <div class="tabs tabs-three">
+          <button class="tab active" data-tab="ingredients">Ingredients</button>
+          <button class="tab" data-tab="guided">Guided cooking</button>
+          <button class="tab" data-tab="notes">Notes</button>
+        </div>
+
+        <section id="ingredientsTab" class="tab-panel">
+          <div id="ingredientsList" class="ingredients-list"></div>
+          <button id="startCookingBtn" class="primary wide">Start guided cooking</button>
+        </section>
+
+        <section id="guidedTab" class="tab-panel hidden">
+          <div class="progress-row"><span id="stepProgress"></span><span id="progressPercent"></span></div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+
+          <div class="step-box">
+            <label class="step-check">
+              <input id="stepCheckbox" type="checkbox">
+              <span class="fake-check"></span>
+              <span><span class="eyebrow" id="stepNumber"></span><strong id="stepTitle" class="step-title"></strong></span>
+            </label>
+            <div id="stepInstruction" class="step-instruction"></div>
+
+            <div id="timerPanel" class="timer-panel hidden">
+              <div><span class="eyebrow">TIMER</span><div id="timerDisplay" class="timer-display">00:00</div></div>
+              <div class="timer-actions">
+                <button id="timerStartBtn" class="secondary">Start</button>
+                <button id="timerResetBtn" class="ghost">Reset</button>
+              </div>
+              <p id="timerNote" class="muted small"></p>
+            </div>
+
+            <div id="prepPanel" class="prep-panel">
+              <span class="eyebrow">BEFORE THE NEXT STEP</span>
+              <div id="prepText"></div>
+            </div>
+          </div>
+
+          <div class="nav-actions">
+            <button id="prevStepBtn" class="ghost">← Back</button>
+            <button id="nextStepBtn" class="primary">✓ Done — next step</button>
+          </div>
+        </section>
+
+        <section id="notesTab" class="tab-panel hidden">
+          <div class="notes-intro">
+            <h3>Cooking notes</h3>
+            <p class="muted">Save observations for next time. Each note is stored with the recipe, section and date.</p>
+          </div>
+
+          <label class="field-label" for="noteSection">Recipe section</label>
+          <select id="noteSection" class="field"></select>
+
+          <label class="field-label" for="noteText">Note</label>
+          <textarea id="noteText" class="field note-textarea" rows="5" placeholder="e.g. Use a little less coconut milk next time, or toast cumin for 90 seconds."></textarea>
+          <button id="saveNoteBtn" class="primary wide">Save note</button>
+
+          <div class="notes-tools">
+            <button id="exportNotesBtn" class="secondary">Download notes backup</button>
+            <label class="secondary file-label">
+              Import notes backup
+              <input id="importNotesInput" type="file" accept="application/json,.json">
+            </label>
+          </div>
+          <p class="muted small">Notes are kept on this device. A downloaded JSON backup can be stored in Files, iCloud Drive or GitHub and imported later.</p>
+
+          <div id="notesList" class="notes-list"></div>
+        </section>
+      </article>
+    </section>
+
+    <footer><p>Phone-first recipe app. Serving choice and cooking progress are saved on this device.</p></footer>
+  </main>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
