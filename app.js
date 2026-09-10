@@ -223,12 +223,23 @@
     $("progressBar").style.width=`${pct}%`;
     $("stepNumber").textContent=`STEP ${currentStep+1}`;
     $("stepTitle").textContent=s.title;
-    $("stepInstruction").textContent=s.instruction;
+    $("stepInstruction").textContent="";
+    const checklist=$("stepChecklist");
+    checklist.innerHTML="";
+    const actions = Array.isArray(s.actions) ? s.actions : (s.instruction ? [s.instruction] : []);
+    actions.forEach((action,i)=>{
+      const label=document.createElement("label");
+      label.className="step-action";
+      label.innerHTML=`<input type="checkbox" data-action-index="${i}"><span></span>`;
+      label.querySelector("span").textContent=action;
+      checklist.appendChild(label);
+    });
     $("prepText").textContent=s.prep || "Nothing else needs preparing.";
     $("stepCheckbox").checked=false;
     $("prevStepBtn").disabled=currentStep===0;
     $("nextStepBtn").textContent=currentStep===total-1?"✓ Finish recipe":"✓ Done — next step";
     $("timerPanel").classList.toggle("hidden",!s.timerSec);
+    $("timerPanel").classList.remove("timer-warning");
     if(s.timerSec){
       $("timerDisplay").textContent=formatTime(s.timerSec);
       $("timerStartBtn").textContent="Start";
@@ -259,8 +270,16 @@
     if(!timerEnd) return;
     const rem=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
     $("timerDisplay").textContent=formatTime(rem);
+
+    const warning = rem > 0 && rem <= 15;
+    $("timerPanel").classList.toggle("timer-warning", warning);
+    if(warning){
+      $("timerNote").textContent=`⚠️ ${rem} second${rem===1?"":"s"} remaining`;
+    }
+
     if(rem<=0){
       clearInterval(timerHandle); timerHandle=null; timerEnd=null;
+      $("timerPanel").classList.remove("timer-warning");
       $("timerStartBtn").textContent="Start"; alarm();
     }
   }
@@ -285,10 +304,12 @@
       $("timerNote").textContent="Timer paused.";
     }
     timerEnd=null;
+    if(!preserve) $("timerPanel").classList.remove("timer-warning");
     if($("timerStartBtn")) $("timerStartBtn").textContent="Start";
   }
   function resetTimer(){
     stopTimer(false);
+    $("timerPanel").classList.remove("timer-warning");
     const s=currentRecipe.steps[currentStep];
     $("timerDisplay").textContent=formatTime(s.timerSec||0);
     $("timerNote").textContent=`Suggested timer: ${formatTime(s.timerSec||0)}.`;

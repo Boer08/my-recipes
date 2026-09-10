@@ -55,3 +55,26 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:25px 10px 0
 .note-actions button{padding:8px 10px;font-size:.85rem}
 .empty-notes{border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--muted);text-align:center}
 @media(max-width:480px){.tabs-three .tab{font-size:.88rem;padding:10px 6px}.notes-tools>*{width:100%}}
+
+.step-checklist{display:grid;gap:10px;margin:12px 0 18px}
+.step-action{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff;cursor:pointer}
+.step-action input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 auto}
+.step-action span{line-height:1.45}
+.step-action:has(input:checked){background:var(--soft)}
+.step-action:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+.timer-panel.timer-warning{
+  border:2px solid #c62828;
+  border-radius:14px;
+  padding:13px;
+  background:#fff3f3;
+  animation:timerPulse .8s ease-in-out infinite alternate;
+}
+.timer-panel.timer-warning .timer-display{color:#b71c1c}
+.timer-panel.timer-warning #timerNote{color:#b71c1c;font-weight:800}
+@keyframes timerPulse{
+  from{box-shadow:0 0 0 rgba(198,40,40,0)}
+  to{box-shadow:0 0 18px rgba(198,40,40,.38)}
+}
+@media (prefers-reduced-motion: reduce){
+  .timer-panel.timer-warning{animation:none}
+}

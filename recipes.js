@@ -27,37 +27,74 @@ window.RECIPES = [
     steps: [
       {
         title:"Prepare the ingredients",
-        instruction:"Finely chop the onion, garlic and celery. Peel and finely chop the ginger. Slice the cherry tomatoes. Roughly chop or tear the spinach. Drain and rinse the chickpeas.",
+        actions:[
+          "Finely chop the onion.",
+          "Finely chop the garlic.",
+          "Finely chop the celery.",
+          "Peel and finely chop the ginger.",
+          "Slice the cherry tomatoes.",
+          "Roughly chop or tear the spinach.",
+          "Drain and rinse the chickpeas."
+        ],
         prep:"Have the coconut oil, onion, garlic, celery, salt and pepper beside the stove.",
         timerSec:0
       },
       {
         title:"Soften the vegetables",
-        instruction:"Heat the coconut oil in a large saucepan over medium heat. Add the onion, garlic and celery with a pinch of salt and pepper. Cook, stirring occasionally, until softened.",
+        actions:[
+          "Heat the coconut oil in a large saucepan over medium heat.",
+          "Add the onion, garlic and celery.",
+          "Add a pinch of salt and pepper.",
+          "Cook, stirring occasionally, until softened."
+        ],
         prep:"Measure the ginger, mustard seeds, ground coriander, curry powder and cumin.",
         timerSec:480
       },
       {
         title:"Toast the spices",
-        instruction:"Add the ginger, mustard seeds, ground coriander, curry powder and cumin. Stir continuously until fragrant.",
+        actions:[
+          "Add the ginger.",
+          "Add the mustard seeds, ground coriander, curry powder and cumin.",
+          "Stir continuously until fragrant."
+        ],
         prep:"Have the chickpeas, cherry tomatoes, spinach and coconut milk ready beside the pan.",
         timerSec:60
       },
       {
         title:"Add the main ingredients",
-        instruction:"Add the chickpeas, cherry tomatoes, spinach and coconut milk. Stir well. The spinach will initially look bulky but will quickly wilt. Season with salt and pepper. Cook until the spinach has wilted and the curry reaches a gentle simmer.",
+        actions:[
+          "Add the chickpeas.",
+          "Add the cherry tomatoes.",
+          "Add the spinach.",
+          "Pour in the coconut milk.",
+          "Stir well until the spinach begins to wilt.",
+          "Season with salt and pepper.",
+          "Cook until the spinach has wilted and the curry reaches a gentle simmer."
+        ],
         prep:"Cut the lemon and measure the yoghurt. Have chilli flakes ready if using.",
         timerSec:240
       },
       {
         title:"Simmer",
-        instruction:"Reduce the heat to low-medium and simmer, stirring occasionally. The sauce should thicken slightly while the spinach cooks down fully.",
+        actions:[
+          "Reduce the heat to low-medium.",
+          "Simmer the curry.",
+          "Stir occasionally.",
+          "Continue until the sauce has thickened slightly and the spinach is fully cooked down."
+        ],
         prep:"Keep the lemon, yoghurt and chilli flakes ready for the finishing step.",
         timerSec:900
       },
       {
         title:"Finish and serve",
-        instruction:"Turn off the heat. Stir in the juice of the lemon and the yoghurt. Add chilli flakes if desired. Taste and adjust salt and pepper. Serve hot with rice or your preferred accompaniment.",
+        actions:[
+          "Turn off the heat.",
+          "Stir in the juice of the lemon.",
+          "Stir in the yoghurt.",
+          "Add chilli flakes if desired.",
+          "Taste and adjust the salt and pepper.",
+          "Serve hot with rice or your preferred accompaniment."
+        ],
         prep:"",
         timerSec:0
       }

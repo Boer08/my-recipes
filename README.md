@@ -7,6 +7,8 @@
 - Ingredient quantities scale from the base recipe of 4 servings
 - Ingredient checklist
 - Guided cooking, one step at a time
+- Guided step checklists: each instruction within a step can be ticked off individually
+- Timer flashes red during the final 15 seconds
 - "Before the next step" preparation prompts
 - Timers for timed stages
 - Alarm/vibration where the browser permits it
