@@ -282,7 +282,6 @@
     });
     $("prepText").textContent=s.prep || "Nothing else needs preparing.";
     $("stepCheckbox").checked=false;
-    $("prevStepBtn").disabled=currentStep===0;
     $("nextStepBtn").textContent=currentStep===total-1?"✓ Finish recipe":"✓ Done — next step";
     $("timerPanel").classList.toggle("hidden",!s.timerSec);
     $("timerPanel").classList.remove("timer-warning");
@@ -374,7 +373,15 @@
     if(currentStep<currentRecipe.steps.length-1){currentStep++;renderStep();window.scrollTo({top:0,behavior:"smooth"});}
     else{localStorage.setItem(`step:${currentRecipe.id}`,0);alert("✓ Recipe complete");currentStep=0;renderStep();}
   };
-  $("prevStepBtn").onclick=()=>{if(currentStep>0){currentStep--;renderStep();}};
+  $("prevStepBtn").onclick=()=>{
+    if(currentStep===0){
+      switchTab("ingredients");
+      window.scrollTo({top:0,behavior:"smooth"});
+      return;
+    }
+    currentStep--;
+    renderStep();
+  };
   $("timerStartBtn").onclick=startTimer;
   $("timerResetBtn").onclick=resetTimer;
   $("saveNoteBtn").onclick=saveNote;
