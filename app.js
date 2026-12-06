@@ -2,6 +2,7 @@
   const $ = id => document.getElementById(id);
   const recipes = window.RECIPES || [];
   let currentRecipe = null, currentStep = 0, servings = 4;
+  const checkedIngredients = new Set();
   let timerEnd = null, timerHandle = null, audioCtx = null;
   let editingNoteId = null;
 
@@ -33,6 +34,7 @@
   function openRecipe(id){
     currentRecipe=recipes.find(r=>r.id===id);
     if(!currentRecipe) return;
+    checkedIngredients.clear();
     servings=Number(localStorage.getItem(`servings:${id}`)) || currentRecipe.baseServings;
     currentStep=Number(localStorage.getItem(`step:${id}`)) || 0;
     if(currentStep>=currentRecipe.steps.length) currentStep=0;
@@ -49,16 +51,60 @@
     renderStep();
     switchTab("ingredients");
   }
-  function renderIngredients(){
-    const factor=servings/currentRecipe.baseServings;
-    $("ingredientsList").innerHTML="";
-    currentRecipe.ingredients.forEach(ing=>{
-      const row=document.createElement("label");
-      row.className="ingredient-row";
-      const qty=ing.qty==null?"":formatQty(ing.qty*factor);
-      row.innerHTML=`<input type="checkbox"><span><strong>${qty}${qty&&ing.unit?" ":""}${ing.unit}</strong>${qty||ing.unit?" ":""}${ing.item}</span>`;
-      $("ingredientsList").appendChild(row);
+  function ingredientAmount(ingredient) {
+    const quantity = ingredient.qty == null ? "" : formatQty(ingredient.qty * servings / currentRecipe.baseServings);
+    return [quantity, ingredient.unit].filter(Boolean).join(" ");
+  }
+
+  function renderIngredients() {
+    const list = $("ingredientsList");
+    list.replaceChildren();
+    currentRecipe.ingredients.forEach((ingredient, index) => {
+      const row = document.createElement("label");
+      row.className = "ingredient-row";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = checkedIngredients.has(index);
+      checkbox.onchange = () => {
+        if (checkbox.checked) checkedIngredients.add(index);
+        else checkedIngredients.delete(index);
+        updateGroceryShare();
+      };
+
+      const description = document.createElement("span");
+      const amount = ingredientAmount(ingredient);
+      if (amount) {
+        const quantity = document.createElement("strong");
+        quantity.textContent = amount;
+        description.append(quantity, " ");
+      }
+      description.append(ingredient.item);
+      row.append(checkbox, description);
+      list.append(row);
     });
+    updateGroceryShare();
+  }
+
+  function updateGroceryShare() {
+    const missing = currentRecipe.ingredients.filter((_, index) => !checkedIngredients.has(index));
+    const email = $("groceryEmail");
+    const whatsapp = $("groceryWhatsApp");
+    $("groceryShare").classList.toggle("hidden", missing.length === 0);
+    if (!missing.length) {
+      $("groceryStatus").textContent = "You have all the ingredients.";
+      email.removeAttribute("href");
+      whatsapp.removeAttribute("href");
+      return;
+    }
+
+    const ingredientLabel = missing.length === 1 ? "ingredient" : "ingredients";
+    $("groceryStatus").textContent = `${missing.length} ${ingredientLabel} to buy`;
+    const subject = `Grocery list for ${currentRecipe.name}`;
+    const servingLabel = servings === 1 ? "serving" : "servings";
+    const items = missing.map(ingredient => `- ${[ingredientAmount(ingredient), ingredient.item].filter(Boolean).join(" ")}`);
+    const message = [`${subject} (${servings} ${servingLabel})`, "", ...items].join("\n");
+    email.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replace(/\n/g, "\r\n"))}`;
+    whatsapp.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
   }
   function switchTab(tab){
     document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));

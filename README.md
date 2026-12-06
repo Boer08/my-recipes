@@ -6,6 +6,7 @@
 - Serving slider from 1 to 8
 - Ingredient quantities scale from the base recipe of 4 servings
 - Ingredient checklist
+- Grocery list sharing by email or WhatsApp, with quantities scaled to the selected servings
 - Guided cooking, one step at a time
 - Guided step checklists: each instruction within a step can be ticked off individually
 - Timer flashes red during the final 15 seconds
@@ -28,6 +29,9 @@
 
 ## Add more recipes
 Edit `recipes.js` and add another recipe object to the `window.RECIPES` array. Copy the curry structure as a template.
+
+## Share a grocery list
+Open **Ingredients** and tick what you already have. Under **Grocery list**, choose **Email list** or **Share via WhatsApp** to share the remaining ingredients. Choose the recipient in the app that opens.
 
 ## iPhone timer limitation
 The countdown is based on an absolute end time, so it remains accurate after brief app-switching. iOS can suspend background web pages, though, so an audible alarm cannot be guaranteed if Safari/the installed web app is fully suspended or closed.

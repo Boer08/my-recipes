@@ -42,7 +42,16 @@
         </div>
 
         <section id="ingredientsTab" class="tab-panel">
+          <p class="muted small ingredient-hint">Tick the ingredients you already have.</p>
           <div id="ingredientsList" class="ingredients-list"></div>
+          <section class="grocery-panel" aria-labelledby="groceryTitle">
+            <h3 id="groceryTitle">Grocery list</h3>
+            <p id="groceryStatus" class="muted small" role="status"></p>
+            <div id="groceryShare" class="grocery-share hidden">
+              <a id="groceryEmail" class="secondary">Email list</a>
+              <a id="groceryWhatsApp" class="secondary" target="_blank" rel="noopener noreferrer">Share via WhatsApp</a>
+            </div>
+          </section>
           <button id="startCookingBtn" class="primary wide">Start guided cooking</button>
         </section>
 
